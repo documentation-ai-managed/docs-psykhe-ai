@@ -1,0 +1,153 @@
+---
+title: Introduction to PSYKHE AI
+description: Discover PSYKHE AI, a psychographic AI platform that predicts user preferences for personalized e-commerce experiences and optimizes product catalogs for AI-driven discovery.
+---
+
+<Callout kind="info" title="Starter Kit Template">
+  This documentation was generated as a starter kit template based on your brand. Please review and customize the content to accurately reflect your product's features, APIs, and capabilities.
+</Callout>
+
+## Overview
+
+PSYKHE AI delivers a psychographic world-model that anticipates individual preferences across products, contexts, and experiences. You gain precise predictions of what users want, enabling hyper-personalized e-commerce recommendations that boost conversions and average order value (AOV).
+
+Unlike traditional systems relying on demographics or past behavior, PSYKHE AI understands `taste` on a deeper level. It transforms static product listings into dynamic, AI-readable catalogs optimized for Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO). Your products become discoverable via platforms like Google, ChatGPT, and Perplexity.
+
+Key benefits include up to `3x` higher conversion rates, elimination of missed opportunities from generic category pages, and significant AOV uplift through relevant product adjacencies.
+
+## Key Features
+
+<Columns cols={3}>
+
+<Card title="Taste Prediction" icon="zap" href="#quick-start">
+
+  Predict user preferences with psychographic models that capture vibe-level understanding beyond language or demographics.
+
+</Card>
+
+<Card title="Catalog Optimization" icon="settings" href="/quickstart">
+
+  Enrich product signals for AI compatibility, making your catalog intelligible to LLMs and agents.
+
+</Card>
+
+<Card title="Personalized Experiences" icon="users" href="/authentication">
+
+  Surface tailored recommendations that drive engagement across fashion, beauty, furniture, travel, and more.
+
+</Card>
+
+</Columns>
+
+## Quick Start
+
+<Callout kind="tip" title="Prerequisites">
+  You need a PSYKHE AI account and API key. Sign up at `https://dashboard.psykhe.ai` to get started.
+</Callout>
+
+Follow these steps to make your first taste prediction:
+
+<Steps>
+
+<Step title="Create Account" icon="user">
+
+  Visit `https://psykhe.ai` and sign up for an account. Verify your email to access the dashboard.
+
+</Step>
+
+<Step title="Generate API Key" icon="key">
+
+  Navigate to the API section in your dashboard. Create a new key named `my-first-project`.
+
+</Step>
+
+<Step title="Make Prediction" icon="play">
+
+  Use the API to predict user preferences. Replace `YOUR_API_KEY` with your key.
+
+  <CodeGroup tabs="JavaScript,Python,cURL">
+
+  ````javascript
+  const response = await fetch('https://api.psykhe.ai/v1/predict', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer YOUR_API_KEY`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      user_id: 'user123',
+      category: 'fashion'
+    })
+  });
+  const data = await response.json();
+  console.log(data.predictions);
+  ````
+
+  ````python
+  import requests
+
+  response = requests.post(
+    'https://api.psykhe.ai/v1/predict',
+    headers={
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+    },
+    json={
+      'user_id': 'user123',
+      'category': 'fashion'
+    }
+  )
+  print(response.json()['predictions'])
+  ````
+
+  ````bash
+  curl -X POST https://api.psykhe.ai/v1/predict \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "user_id": "user123",
+      "category": "fashion"
+    }'
+  ````
+
+  </CodeGroup>
+
+</Step>
+
+</Steps>
+
+## Next Steps
+
+Explore these resources to integrate PSYKHE AI into your workflow:
+
+<Columns cols={2}>
+
+<Card title="Quickstart Guide" icon="book-open" href="/quickstart">
+
+  Detailed setup for your first full integration.
+
+</Card>
+
+<Card title="Authentication" icon="shield" href="/authentication">
+
+  Secure your API calls with keys and tokens.
+
+</Card>
+
+<Card title="API Reference" icon="code" href="/api-reference">
+
+  Full endpoint documentation and examples.
+
+</Card>
+
+<Card title="Changelog" icon="git-branch" href="/changelog">
+
+  Stay updated with the latest releases.
+
+</Card>
+
+</Columns>
+
+<Callout kind="success">
+  Ready to boost your e-commerce personalization? Dive into the <a href="/quickstart">Quickstart</a> next.
+</Callout>

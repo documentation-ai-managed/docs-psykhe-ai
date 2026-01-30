@@ -1,0 +1,151 @@
+---
+title: Core Features of PSYKHE AI
+description: Explore the essential tools in PSYKHE AI for building personalized experiences, from preference prediction to catalog enrichment.
+---
+
+## Overview
+
+PSYKHE AI provides psychographic modeling to predict user preferences across products, contexts, and experiences. You gain tools for enriching product signals, enabling personalization, and analyzing performance to boost conversions.
+
+Use these core features to transform static catalogs into dynamic, taste-aligned recommendations that work with AI agents and search engines.
+
+<Callout kind="info">
+PSYKHE AI optimizes for agentic commerce, making your products discoverable via AEO (Agent Engine Optimization) and GEO (Generative Engine Optimization).
+</Callout>
+
+## Key Features
+
+Discover the essential capabilities through these feature cards.
+
+<Columns cols={2}>
+  <Card title="Psychographic Modeling" icon="brain" href="#psychographic-modeling">
+    Predict individual tastes with a world-model that understands vibes and preferences.
+  </Card>
+  <Card title="Product Signal Enrichment" icon="sparkles" href="#signal-enrichment">
+    Enhance catalogs with AI-compatible signals for better machine intelligibility.
+  </Card>
+  <Card title="Cross-Context Personalization" icon="target" href="#personalization">
+    Deliver recommendations across products, scenarios, and user journeys.
+  </Card>
+  <Card title="Performance Analytics" icon="bar-chart-3" href="#analytics">
+    Track conversion lifts and missed opportunities with actionable insights.
+  </Card>
+</Columns>
+
+## Psychographic Modeling
+
+Build a psychographic profile for each user to predict what they will want.
+
+```mermaid
+graph TD
+    A[User Data] --> B[Psychographic Model]
+    B --> C[Preference Prediction]
+    C --> D[Personalized Recommendations]
+```
+
+<Expandable title="Advanced Model Parameters" default-open="false">
+Customize the model with user history and context signals.
+
+```javascript
+const prediction = await psykhe.predictPreferences({
+  userId: 'user_123',
+  context: 'fashion_browsing',
+  topK: 10
+});
+```
+</Expandable>
+
+## Product Signal Enrichment
+
+Enrich your product catalog to make it AI-ready. Add human-aligned language and structured signals.
+
+<Tabs>
+  <Tab title="JavaScript" icon="code">
+    Integrate enrichment into your pipeline.
+
+````javascript
+const enrichedCatalog = await psykhe.enrichProducts({
+  products: [
+    { id: 'prod_1', name: 'Blue Jacket', category: 'apparel' }
+  ],
+  signals: ['vibe', 'style', 'occasion']
+});
+````
+  </Tab>
+  <Tab title="Python" icon="code">
+````python
+import psykhe
+
+enriched = psykhe.enrich_products(
+    products=[{"id": "prod_1", "name": "Blue Jacket"}],
+    signals=["vibe", "style"]
+)
+````
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+Start with core signals like `{vibe}` and `{style}` for maximum impact on AEO.
+</Callout>
+
+## Cross-Context Personalization
+
+Personalize experiences across shopping stages, from discovery to checkout.
+
+<Steps>
+  <Step title="Collect Context" icon="user">
+    Gather user data and session context.
+  </Step>
+  <Step title="Predict Preferences" icon="zap">
+    Call the prediction API with current context.
+  </Step>
+  <Step title="Render Recommendations" icon="shopping-bag">
+    Surface top matches dynamically.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+// Predict for travel context
+const recs = await fetch('https://api.example.com/v1/predict', {
+  method: 'POST',
+  headers: { 'Authorization': 'Bearer YOUR_API_KEY' },
+  body: JSON.stringify({
+    userId: 'user_123',
+    context: 'travel_planning'
+  })
+});
+```
+
+```python
+import requests
+
+response = requests.post(
+    'https://api.example.com/v1/predict',
+    headers={'Authorization': 'Bearer YOUR_API_KEY'},
+    json={'user_id': 'user_123', 'context': 'travel_planning'}
+)
+```
+</CodeGroup>
+
+## Performance Analytics
+
+Measure impact with metrics like conversion rate uplift and AOV increase.
+
+| Metric | Description | Expected Impact |
+|--------|-------------|-----------------|
+| Conversion Rate | Increase through taste-aligned recs | 2-3x lift |
+| Missed Opportunities | Reduction from static pages | 30-50% fewer |
+| AOV | Higher from relevant adjacencies | 1.5x average |
+
+<Callout kind="success">
+Analytics dashboard at `https://dashboard.example.com` shows real-time insights.
+</Callout>
+
+## Best Practices
+
+- Integrate early in the user journey for maximum lift.
+- A/B test enriched vs. static catalogs.
+- Monitor via the dashboard and iterate on signals.
+
+Link to [Quickstart](/quickstart) for implementation details.

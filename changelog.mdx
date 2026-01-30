@@ -1,0 +1,177 @@
+---
+title: Changelog
+description: Track the latest updates, improvements, and new features released in PSYKHE AI to stay informed on platform enhancements.
+---
+
+<Callout kind="info">
+Subscribe to our RSS feed or join the PSYKHE AI Discord for instant notifications on new releases and important updates.
+</Callout>
+
+## Latest Releases
+
+Stay current with PSYKHE AI's rapid evolution. Review the summaries below, then dive into detailed changelogs using the expandable sections.
+
+<Columns cols={3}>
+  <Card title="v1.2.0" icon="zap" href="#v120">
+    Enhanced taste prediction models with 2x accuracy boost.
+  </Card>
+  <Card title="v1.1.0" icon="trending-up" href="#v110">
+    New integrations for e-commerce platforms.
+  </Card>
+  <Card title="v1.0.0" icon="rocket" href="#v100">
+    Initial stable release with core psychographic API.
+  </Card>
+</Columns>
+
+## v1.2.0 - 2024-10-15
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added contextual taste prediction API endpoint for dynamic user preferences across products and experiences
+- Introduced psychographic segmentation models supporting multi-modal inputs (text, images, user behavior)
+
+## Improvements
+
+- Optimized model inference speed by 40% for real-time applications
+- Enhanced accuracy of adjacency recommendations by incorporating vibe-based signals
+
+## Bug Fixes
+
+- Fixed intermittent failures in batch prediction endpoints
+- Resolved data leakage issues in training pipelines
+
+</Update>
+
+## v1.1.0 - 2024-09-20
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Launched GEO/AEO optimization tools for product catalog enrichment
+- Added webhook support for real-time taste model updates
+
+## Improvements
+
+- Dashboard now supports custom psychographic visualizations
+- API rate limits increased for production workloads
+
+## Bug Fixes
+
+- Corrected token authentication errors in JavaScript SDK
+- Patched vulnerability in model export endpoints (security)
+
+</Update>
+
+## Upgrade Guide
+
+Follow these steps to upgrade PSYKHE AI across your applications.
+
+<Steps>
+  <Step title="Backup Current Setup" icon="database">
+    Export your models and configurations:
+
+````bash
+psykhe-cli export --output ./backup --api-key YOUR_API_KEY
+````
+
+  </Step>
+  <Step title="Update SDK" icon="download">
+    Install the latest version using your preferred package manager.
+
+<Tabs>
+  <Tab title="npm" icon="package">
+````bash
+npm install @psykhe/ai@latest
+````
+  </Tab>
+  <Tab title="Python" icon="code">
+````bash
+pip install psykhe-ai==1.2.0
+````
+  </Tab>
+</Tabs>
+
+  </Step>
+  <Step title="Run Migrations" icon="settings">
+    Execute database and model migrations:
+
+````bash
+psykhe-cli migrate --version 1.2.0
+````
+
+  </Step>
+  <Step title="Test Deploy" icon="check-circle">
+    Validate your integration with sample predictions.
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+import { PsycheClient } from '@psykhe/ai';
+
+const client = new PsycheClient({ apiKey: 'YOUR_API_KEY' });
+const prediction = await client.predictTaste({ userId: 'user123', productId: 'prod456' });
+console.log(prediction);
+```
+
+```python
+from psykhe_ai import PsycheClient
+
+client = PsycheClient(api_key="YOUR_API_KEY")
+prediction = client.predict_taste(user_id="user123", product_id="prod456")
+print(prediction)
+```
+</CodeGroup>
+
+  </Step>
+</Steps>
+
+## v1.0.0 - 2024-08-10
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core psychographic world-model API for taste intelligence
+- Basic dashboard for model monitoring and predictions
+
+## Breaking Changes
+
+- Updated authentication to use JWT tokens instead of API keys (migration guide below)
+
+## Bug Fixes
+
+- Initial release stability improvements
+
+</Update>
+
+<Expandable title="Migration for Breaking Changes" default-open="false">
+
+For v1.0.0, update your auth flow:
+
+```javascript
+// Old
+const client = PsycheClient({ apiKey: 'old-key' });
+
+// New
+const token = await getJWTToken();
+const client = PsycheClient({ token });
+```
+
+Review full migration notes in the [authentication docs](/authentication).
+
+</Expandable>
+
+## Previous Versions
+
+For older changelogs, check the [full release history](https://github.com/psykhe-ai/releases).
+
+| Version | Date       | Key Changes                  |
+|---------|------------|------------------------------|
+| v0.9.0  | 2024-07-15 | Beta model improvements     |
+| v0.8.0  | 2024-06-20 | Initial alpha release        |
+
+<Callout kind="tip">
+Check your PSYKHE AI dashboard for personalized upgrade recommendations based on your usage patterns.
+</Callout>

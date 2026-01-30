@@ -1,0 +1,177 @@
+---
+title: Integrations and Connections
+description: Learn how to integrate PSYKHE AI with your e-commerce stack, third-party tools, and APIs for seamless personalization deployment.
+---
+
+## Overview
+
+PSYKHE AI integrates seamlessly with your existing e-commerce infrastructure to deliver real-time taste predictions and personalization. Connect to platforms like Shopify, use our REST API for predictions, set up webhooks for dynamic updates, and optimize for third-party AI tools and search engines.
+
+<Callout kind="tip">
+Review your platform's API permissions before starting. Most integrations require admin access and a valid `{API_KEY}`.
+</Callout>
+
+## E-commerce Platform Integrations
+
+PSYKHE AI supports direct connections to popular e-commerce platforms. Use our pre-built apps or API webhooks to sync product catalogs and user data.
+
+<Columns cols={3}>
+  <Card title="Shopify" icon="shopping-bag" href="https://apps.shopify.com/psykhe-ai">
+    Install the PSYKHE AI app from the Shopify App Store. Sync your catalog in minutes for personalized recommendations.
+  </Card>
+  <Card title="BigCommerce" icon="package" href="/docs/bigcommerce-setup">
+    Use OAuth for secure access. Enable taste-based product surfacing on category pages.
+  </Card>
+  <Card title="Custom Stack" icon="settings" href="#api-integrations">
+    Integrate via API for headless commerce like Next.js or custom backends.
+  </Card>
+</Columns>
+
+## API Endpoints for Predictions
+
+Access real-time predictions through our REST API at `https://api.example.com/v1/predictions`.
+
+<ParamField path="user_id" param-type="string" required="true">
+  Unique user identifier from your system.
+</ParamField>
+
+<ParamField query="category" param-type="string" required="false">
+  Product category for context-specific predictions.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer `{YOUR_API_KEY}`.
+</ParamField>
+
+```mermaid
+sequenceDiagram
+    Client->>PSYKHE API: POST /v1/predictions
+    PSYKHE API->>Model: Analyze taste signals
+    Model->>PSYKHE API: Prediction scores
+    PSYKHE API->>Client: JSON response
+```
+
+<Request tabs="JavaScript,cURL" show-lines="true">
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/predictions', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      user_id: 'user_123',
+      context: 'product_browse'
+    })
+  });
+  const data = await response.json();
+  ```
+  ```bash
+  curl -X POST https://api.example.com/v1/predictions \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "user_id": "user_123",
+      "context": "product_browse"
+    }'
+  ```
+</Request>
+
+<Response tabs="200">
+  ```json
+  {
+    "user_id": "user_123",
+    "predictions": [
+      {
+        "product_id": "prod_456",
+        "taste_score": 0.92,
+        "category": "fashion"
+      }
+    ]
+  }
+  ```
+</Response>
+
+## Webhook Setup for Dynamic Updates
+
+Set up webhooks to receive real-time events like user behavior updates or new predictions.
+
+<Steps>
+  <Step title="Create Webhook" icon="link">
+    Navigate to your PSYKHE AI dashboard at `https://dashboard.example.com/webhooks`.
+    
+    Enter your endpoint URL, e.g., `https://your-webhook-url.com/psykhe`.
+  </Step>
+  <Step title="Verify Endpoint" icon="check-circle">
+    PSYKHE AI sends a challenge payload. Respond with the challenge value in the `X-PSYKHE-Signature` header.
+  </Step>
+  <Step title="Handle Events" icon="code">
+    <CodeGroup tabs="Node.js,Python">
+      ````javascript
+      app.post('/psykhe', (req, res) => {
+        const signature = req.headers['x-psykhe-signature'];
+        const payload = req.body;
+        // Verify signature with your webhook secret
+        console.log('Event:', payload.event_type);
+        res.status(200).send('OK');
+      });
+      ````
+      ````python
+      from flask import Flask, request
+      
+      app = Flask(__name__)
+      
+      @app.route('/psykhe', methods=['POST'])
+      def webhook():
+          signature = request.headers.get('X-PSYKHE-Signature')
+          payload = request.json
+          print(f"Event: {payload['event_type']}")
+          return 'OK', 200
+      ````
+    </CodeGroup>
+  </Step>
+</Steps>
+
+<ResponseField name="event_type" field-type="string" required="true">
+  Type of event, e.g., `taste_update` or `prediction_ready`.
+</ResponseField>
+
+<ResponseField name="data" field-type="object">
+  Event-specific data payload.
+</ResponseField>
+
+## Third-party AI and Search Optimizations
+
+Optimize PSYKHE AI outputs for integration with tools like ChatGPT, Google Search, or internal LLMs.
+
+<Tabs>
+  <Tab title="Google AEO/GEO" icon="search">
+    Structure predictions as JSON-LD for rich snippets. Add taste signals to product schema.
+    
+    <Callout kind="success">
+      Boost discoverability by 3x with vibe-aligned metadata.
+    </Callout>
+  </Tab>
+  <Tab title="ChatGPT/Perplexity" icon="bot">
+    Use PSYKHE predictions to enrich prompts: `Recommend products for user with taste score >0.8 in {category}`.
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced Custom Integrations" default-open="false">
+  For enterprise setups, contact support@psykhe.ai. We support Kafka streams and GraphQL federation.
+</Expandable>
+
+## Best Practices
+
+- Rotate `{API_KEY}` regularly for security.
+- Cache predictions for `<5s` sessions to reduce latency.
+- Monitor webhook delivery rates in the dashboard.
+
+<Columns cols={2}>
+  <Card title="Next: Quickstart" icon="rocket" href="/quickstart">
+    Run your first integration.
+  </Card>
+  <Card title="API Reference" icon="book-open" href="/api-reference">
+    Full endpoint details.
+  </Card>
+</Columns>
